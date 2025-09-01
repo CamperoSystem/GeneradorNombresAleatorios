@@ -159,6 +159,9 @@ Preguntar directamente a la IA en la pantalla IA
 
 🎥 Videos explicativos en TikTok
 
+<img width="250" height="545" alt="image" src="https://github.com/user-attachments/assets/fe7cce7e-2ddd-4935-9935-11d9bbe3cb7a" />
+
+
 📹 Parte 1
 
 https://vm.tiktok.com/ZMA6SojAW/
