@@ -1,50 +1,166 @@
-# Welcome to your Expo app 👋
+🎲 Generador de Nombres Aleatorios
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil desarrollada en React Native (Expo) que permite generar nombres aleatorios, guardarlos como favoritos y obtener descripciones automáticas usando inteligencia artificial.
 
-## Get started
+🚀 Tecnologías utilizadas
+Frontend: React Native (Expo)
 
-1. Install dependencies
+Base de datos: SQLite (almacenamiento local de nombres y favoritos)
 
-   ```bash
-   npm install
-   ```
+Backend: Node.js + Express
 
-2. Start the app
+Inteligencia Artificial: Google Generative AI
 
-   ```bash
-   npx expo start
-   ```
+API externa: RandomUser API para generación de nombres online
 
-In the output, you'll find options to open the app in a
+📱 Pantallas de la App
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+1️⃣ Inicio
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Filtros por Género, Origen y Estilo
 
-## Get a fresh project
+Botón Generar (Offline): nombres desde SQLite
 
-When you're ready, run:
+Botón Generar (Online): nombres desde la API de RandomUser
 
-```bash
-npm run reset-project
-```
+Descripción generada automáticamente con IA
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Guardar nombres favoritos
 
-## Learn more
+2️⃣ Favoritos
 
-To learn more about developing your project with Expo, look at the following resources:
+Lista de nombres guardados
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Eliminar favoritos
 
-## Join the community
+Actualizar lista de favoritos
 
-Join our community of developers creating universal apps.
+3️⃣ IA
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Consulta directa a la IA
+
+Permite preguntar o generar nombres de manera rápida
+
+
+🖼 Capturas de pantalla
+
+Inicio: filtros y generación de nombres
+
+
+Pantalla de Favoritos
+
+
+Pantalla de IA
+
+
+⚙️ Instalación y ejecución
+
+🔹 Backend (Servidor Express + Node.js)
+
+Crear carpeta backend en el proyecto:
+
+mkdir backend
+
+cd backend
+
+
+Crear index.js con el siguiente contenido:
+
+const express = require("express");
+const cors = require("cors");
+const bodyParser = require("body-parser");
+const { GoogleGenerativeAI } = require("@google/generative-ai");
+
+const app = express();
+const PORT = 3000;
+
+app.use(cors());
+app.use(bodyParser.json());
+
+// ⚡ Tu API Key (para pruebas locales puedes ponerla aquí directo)
+const genAI = new GoogleGenerativeAI("TU_API_KEY");
+
+app.get("/", (req, res) => {
+  res.send("Servidor funcionando ✅");
+});
+
+app.post("/generar", async (req, res) => {
+  const { prompt } = req.body;
+  if (!prompt) return res.status(400).json({ error: "Debe enviar un prompt" });
+
+  try {
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const result = await model.generateContent(prompt);
+
+    res.json({ resultado: result.response.text() });
+  } catch (error) {
+    console.error("Error Generative AI:", error);
+    res.status(500).json({ error: "Error al generar texto" });
+  }
+});
+
+app.listen(PORT, () => {
+  console.log(`Servidor corriendo en http://localhost:${PORT}`);
+});
+
+
+##Instalar dependencias:
+
+
+npm init -y
+
+npm install express cors body-parser @google/generative-ai
+
+
+Ejecutar servidor:
+
+node index.js
+
+🔹 Frontend (App React Native)
+
+Clonar el repositorio:
+
+git clone https://github.com/CamperoSystem/GeneradorNombresAleatorios.git
+
+cd GeneradorNombresAleatorios
+
+
+Instalar dependencias:
+
+npm install
+
+
+Ejecutar app con Expo:
+
+npm start
+
+
+Abrir en emulador o dispositivo móvil.
+
+🎯 Uso de la App
+
+Abrir la app en tu dispositivo/emulador.
+
+Filtrar nombres en la pantalla Inicio.
+
+Generar nombres en modo Offline o Online.
+
+Consultar descripciones generadas por IA.
+
+Guardar nombres favoritos.
+
+Preguntar directamente a la IA en la pantalla IA.
+
+🤝 Contribuciones
+
+Haz un fork
+
+Crea una rama para tu feature: git checkout -b feature/nueva-caracteristica
+
+Haz commit: git commit -m "Añadir nueva característica"
+
+Haz push y abre un Pull Request
+
+📄 Licencia
+
+MIT License - consulta LICENSE para más información.
